@@ -57,12 +57,12 @@
     "dist"
   ],
   "scripts": {
-    "build": "pnpm build:types && pnpm test:types && pnpm build:swc && pnpm build:copy-mjs",
-    "build:clean": "find . \\( -type d \\( -name build -o -name dist -o -name .cache \\) -o -type f -name tsconfig.tsbuildinfo \\) -exec rm -rf {} + && pnpm build",
-    "build:copy-mjs": "node ./scripts/copyMjs.mjs",
-    "build:debug": "pnpm build",
-    "build:swc": "swc ./src -d ./dist --config-file .swcrc --strip-leading-paths",
-    "build:types": "tsc --emitDeclarationOnly --outDir dist",
+    "build": "node init && pnpm build:types && pnpm test:types && pnpm build:swc && pnpm build:copy-mjs",
+    "build:clean": "node init && find . \\( -type d \\( -name build -o -name dist -o -name .cache \\) -o -type f -name tsconfig.tsbuildinfo \\) -exec rm -rf {} + && pnpm build",
+    "build:copy-mjs": "node init && node ./scripts/copyMjs.mjs",
+    "build:debug": "node init && pnpm build",
+    "build:swc": "node init && swc ./src -d ./dist --config-file .swcrc --strip-leading-paths",
+    "build:types": "node init && tsc --emitDeclarationOnly --outDir dist",
     "clean": "rimraf {dist,*.tsbuildinfo}",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
